@@ -3,10 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <title>Main_menu</title>
+    <link href="{{url_for('static', filename='sem2.css')}}" rel="stylesheet" type="text/css">
 </head>
 <body>
 <div class="center">
+    <h4>Вы авторизованы как {{user_group}}</h4>
 
+    <h2>Главное меню</h2>
+    <a href="{{url_for('query_bp.request_handler')}}">Работа с запросами</a>
+    <br><br>
+    <a href="{{url_for('exit_func')}}">Нажмите для выхода из системы</a>
 </div>
+
+
 </body>
 </html>

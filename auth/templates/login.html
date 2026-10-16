@@ -2,9 +2,20 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Аутентификация</title>
+    <link href="{{url_for('static', filename='sem2.css')}}" rel="stylesheet" type="text/css">
 </head>
 <body>
+<div class="center">
+    <h2>Введите логин и пароль</h2>
+    <form class=center-form action="" method="post">
+        <label for = "log"> Логин</label>
+        <input type = text id = log name= login> <br>
+        <label for = "pass">Пароль </label>
+        <input type = text id = pass name = pass> <br><br>
+        <input type = submit  value = Отправить>
+    </form>
+    <br><br>
 
-</body>
-</html>
+    <a href="{{url_for('exit_func')}}">Нажмите для выхода из системы</a>
+    // тут надо дописать
