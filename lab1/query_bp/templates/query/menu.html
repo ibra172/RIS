@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Меню запросов</h2>
+<p><a href="{{ url_for('query_bp.category_form') }}">Товары заданной категории</a></p>
+<p><a href="{{ url_for('query_bp.price_form') }}">Товары в диапазоне цен</a></p>
+<p><a href="{{ url_for('query_bp.category_price_form') }}">Товары категории не дороже заданной цены</a></p>
+<p><a href="{{ url_for('main_menu') }}">В главное меню</a></p>
+{% endblock %}
