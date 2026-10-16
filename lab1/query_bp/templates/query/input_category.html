@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Товары заданной категории</h2>
+<form class="center-form" action="{{ url_for('query_bp.category_result') }}" method="post">
+    <label for="prod_category">Номер категории</label>
+    <input type="number" name="prod_category" id="prod_category" min="1" max="2147483647" step="1" required>
+    <input type="submit" value="Выполнить запрос">
+</form>
+<p><a href="{{ url_for('query_bp.query_menu') }}">В меню запросов</a></p>
+<p><a href="{{ url_for('main_menu') }}">В главное меню</a></p>
+{% endblock %}

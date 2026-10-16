@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Товары в диапазоне цен</h2>
+<form class="center-form" action="{{ url_for('query_bp.price_result') }}" method="post">
+    <label for="min_price">Минимальная цена, ₽</label>
+    <input type="number" name="min_price" id="min_price" min="0" max="99999999.99" step="0.01" required>
+    <label for="max_price">Максимальная цена, ₽</label>
+    <input type="number" name="max_price" id="max_price" min="0" max="99999999.99" step="0.01" required>
+    <input type="submit" value="Выполнить запрос">
+</form>
+<p><a href="{{ url_for('query_bp.query_menu') }}">В меню запросов</a></p>
+<p><a href="{{ url_for('main_menu') }}">В главное меню</a></p>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Информационная система «Супермаркет»</h1>
+<h2>Главное меню</h2>
+<p><a href="{{ url_for('query_bp.query_menu') }}">Работа с запросами</a></p>
+<p><a href="{{ url_for('exit_func') }}">Завершить работу</a></p>
+{% endblock %}
