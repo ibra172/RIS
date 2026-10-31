@@ -15,7 +15,7 @@ def model_route(user_dict, sql_provider):
         result = ()
         return ProductInfoResponse(result, error_message=error_message, status=False)
 
-    _sql = sql_provider.get('product.sql')
+    _sql = sql_provider.get('schedule.sql')
     user_list = [user_dict.get('prod_category')]
     result = select_list(_sql, user_list)
     if not result:

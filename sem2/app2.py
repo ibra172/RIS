@@ -13,7 +13,7 @@ provider = SQLProvider(os.path.join(os.path.dirname(__file__), 'sql'))
 @app.route("/", methods=["POST"])
 def query_index():
     prod_param = request.form.get("prod_category")
-    _sql = provider.get('product.sql')
+    _sql = provider.get('schedule.sql')
     result = select_list(_sql, prod_param)
     if result:
         print(result)

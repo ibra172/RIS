@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Количество врачей по отделениям</title>
+</head>
+<body>
+    <h2>Количество врачей по отделениям</h2>
+
+    <table border="1">
+        <tr>
+            <th>Отделение</th>
+            <th>Количество врачей</th>
+        </tr>
+
+        {% for row in rows %}
+            <tr>
+                <td>{{ row[0] }}</td>
+                <td>{{ row[1] }}</td>
+            </tr>
+        {% endfor %}
+    </table>
+
+    <p><a href="{{ url_for('main_menu') }}">Главное меню</a></p>
+</body>
+</html>
