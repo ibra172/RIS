@@ -13,18 +13,10 @@
     <p>Вы авторизованы как {{ user_group }}</p>
 
     <p>
-        <a href="{{ url_for('query_bp.schedule') }}">
-            Расписание приёмов
-        </a>
+    <a href="{{ url_for('query_bp.query_menu') }}">
+        Работа с запросами
+    </a>
     </p>
-
-    {% if user_group == 'head' %}
-        <p>
-            <a href="{{ url_for('query_bp.doctors_count') }}">
-                Количество врачей по отделениям
-            </a>
-        </p>
-    {% endif %}
 
     <a href="{{ url_for('exit_func') }}">
         Нажмите для выхода из системы

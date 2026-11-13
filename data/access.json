@@ -1,8 +1,10 @@
 {
   "registrar": [
+    "query_bp.query_menu",
     "query_bp.schedule"
   ],
   "head": [
+    "query_bp.query_menu",
     "query_bp.schedule",
     "query_bp.doctors_count"
   ]

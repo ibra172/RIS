@@ -1,7 +1,7 @@
 from datetime import date
 from os import path
 
-from flask import Blueprint, render_template, request
+from flask import Blueprint, render_template, request, session
 
 from access import group_required
 from database.sql_provider import SQLProvider
@@ -36,3 +36,11 @@ def schedule():
 def doctors_count():
     rows = model_doctors_count(provider)
     return render_template('query/doctors_count.html', rows=rows)
+
+@blueprint_query.route('/', methods=['GET'])
+@group_required
+def query_menu():
+    return render_template(
+        'query/menu.html',
+        user_group=session['user_group']
+    )
