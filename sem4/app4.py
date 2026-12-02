@@ -5,7 +5,7 @@ from query_bp.route import blueprint_query
 from access import login_required
 
 app = Flask(__name__)
-app.secret_key = 'You will never quess'
+app.secret_key = 'You will never guess'
 
 app.register_blueprint(blueprint_auth, url_prefix="/auth")
 app.register_blueprint(blueprint_query, url_prefix="/query")
