@@ -1,0 +1,4 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Поликлиника</title><link rel="stylesheet" href="{{ url_for('static', filename='sem2.css') }}"></head><body><div class="center"><h2>Поликлиника — главное меню</h2><p>Группа: {{ user_group }}</p>
+<p><a href="{{ url_for('query_bp.query_menu') }}">Работа с запросами</a></p>
+<p><a href="{{ url_for('visit_bp.visit_list') }}">Регистрация явки пациента</a></p>
+<a href="{{ url_for('exit_func') }}">Выход из системы</a></div></body></html>

@@ -1,0 +1,7 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Поликлиника</title><link rel="stylesheet" href="{{ url_for('static', filename='sem2.css') }}"></head><body><div class="center"><h2>Регистрация явки пациента</h2>
+{% if record_id %}<p>Явка зарегистрирована. Создана запись посещения № {{ record_id }}.</p>{% endif %}
+{% if message %}<p>{{ message }}</p>{% endif %}
+{% if error_message %}<p style="color:red">{{ error_message }}</p>{% endif %}
+<form method="get"><label for="date">Дата приёма</label><input id="date" type="date" name="selected_date" value="{{ selected_date }}" required><button>Показать</button></form>
+{% if rows %}<table border="1"><tr><th>Номер</th><th>Дата и время</th><th>Кабинет</th><th>Врач</th><th>Пациент</th><th>Карта</th><th>Явка</th><th>Действие</th></tr>
+{% for row in rows %}<tr>{% for value in row[:6] %}<td>{{ value }}</td>{% endfor %}<td>{{ 'Да' if row[6] else 'Не отмечена' }}</td><td>{% if not row[6] %}<a href="{{ url_for('visit_bp.visit_confirm',schedule_id=row[0]) }}">Отметить явку</a>{% else %}<a href="{{ url_for('visit_bp.visit_cancel',schedule_id=row[0]) }}">Отменить явку</a>{% endif %}</td></tr>{% endfor %}</table>{% elif not error_message %}<p>На выбранную дату приёмов нет.</p>{% endif %}<p><a href="{{ url_for('main_menu') }}">Главное меню</a></p></div></body></html>

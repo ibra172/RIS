@@ -5,7 +5,7 @@ from database.select import select_list
 from database.sql_provider import SQLProvider
 
 app = Flask(__name__)
-with open("../data/db_config.json") as f:
+with open("../data/db_config_lab1.json") as f:
     app.config["db_config"] = json.load(f)
 provider = SQLProvider(os.path.join(os.path.dirname(__file__), 'sql'))
 # print("address=", os.path.dirname(__file__))

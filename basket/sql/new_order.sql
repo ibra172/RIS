@@ -1,0 +1,1 @@
+insert into user_order(user_id, o_date) values(%s, %s) returning o_id

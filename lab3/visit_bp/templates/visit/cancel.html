@@ -1,0 +1,13 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Отмена явки</title><link rel="stylesheet" href="{{ url_for('static', filename='sem2.css') }}"></head><body><div class="center">
+<h2>Отмена отметки явки</h2>
+{% if error_message %}<p style="color:red">{{ error_message }}</p>{% endif %}
+{% if visit %}
+<p>Пациент: {{ visit[4] }}. Карта: {{ visit[5] }}.</p>
+<p>Врач: {{ visit[3] }}. Кабинет: {{ visit[2] }}. Время: {{ visit[1] }}.</p>
+{% if visit[6] %}
+<p>Отметка явки будет снята, а пустая запись о посещении удалена. Если врач уже заполнил её, отмена невозможна.</p>
+<form method="post" action="{{ url_for('visit_bp.visit_cancel', schedule_id=visit[0]) }}"><button>Подтвердить отмену явки</button></form>
+{% else %}<p>Отметка явки уже отсутствует.</p>{% endif %}
+<p><a href="{{ url_for('visit_bp.visit_list', selected_date=visit[1].date().isoformat()) }}">Вернуться без изменений</a></p>
+{% else %}<p><a href="{{ url_for('visit_bp.visit_list') }}">Вернуться к расписанию</a></p>{% endif %}
+<p><a href="{{ url_for('main_menu') }}">Главное меню</a></p></div></body></html>

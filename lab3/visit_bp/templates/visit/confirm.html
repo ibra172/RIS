@@ -1,0 +1,6 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Поликлиника</title><link rel="stylesheet" href="{{ url_for('static', filename='sem2.css') }}"></head><body><div class="center"><h2>Подтверждение явки</h2>
+{% if error_message %}<p style="color:red">{{ error_message }}</p>{% endif %}
+{% if visit %}<p>Пациент: {{ visit[4] }}. Карта: {{ visit[5] }}.</p><p>Врач: {{ visit[3] }}. Кабинет: {{ visit[2] }}. Время: {{ visit[1] }}.</p>
+{% if visit[6] %}<p>Явка уже зарегистрирована.</p>{% else %}
+<form method="post" action="{{ url_for('visit_bp.visit_save',schedule_id=visit[0]) }}"><button>Подтвердить явку</button></form>{% endif %}{% endif %}
+<p><a href="{{ url_for('visit_bp.visit_list') }}">Отмена и возврат к расписанию</a></p><p><a href="{{ url_for('main_menu') }}">Главное меню</a></p></div></body></html>

@@ -6,7 +6,7 @@ app = Flask(__name__)
 
 app.register_blueprint(blueprint_query, url_prefix="/query")
 
-with open('../data/db_config.json') as f:
+with open('../data/db_config_lab1.json') as f:
     app.config['db_config'] = json.load(f)
 
 @app.route('/')

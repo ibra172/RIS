@@ -9,7 +9,7 @@ from lab1.query_bp.route import blueprint_query
 app = Flask(__name__)
 app.register_blueprint(blueprint_query, url_prefix='/query')
 
-config_path = Path(__file__).resolve().parent.parent / 'data' / 'db_config.json'
+config_path = Path(__file__).resolve().parent.parent / 'data' / 'db_config_lab1.json'
 with open(config_path, encoding='utf-8') as config_file:
     app.config['db_config'] = json.load(config_file)
 

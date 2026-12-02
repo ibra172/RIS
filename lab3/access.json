@@ -1,0 +1,19 @@
+{
+  "registrar": [
+    "query_bp.query_menu",
+    "query_bp.schedule",
+    "visit_bp.visit_list",
+    "visit_bp.visit_confirm",
+    "visit_bp.visit_save",
+    "visit_bp.visit_cancel"
+  ],
+  "head": [
+    "query_bp.query_menu",
+    "query_bp.schedule",
+    "visit_bp.visit_list",
+    "visit_bp.visit_confirm",
+    "visit_bp.visit_save",
+    "visit_bp.visit_cancel",
+    "query_bp.doctors_count"
+  ]
+}

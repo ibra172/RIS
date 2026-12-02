@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Работа с запросами</title>
+</head>
+<body>
+    <h2>Работа с запросами</h2>
+
+    <p>
+        <a href="{{ url_for('query_bp.schedule') }}">
+            Просмотр расписания приёмов
+        </a>
+    </p>
+
+    {% if user_group == 'head' %}
+        <p>
+            <a href="{{ url_for('query_bp.doctors_count') }}">
+                Количество врачей по отделениям
+            </a>
+        </p>
+    {% endif %}
+
+    <a href="{{ url_for('main_menu') }}">Главное меню</a>
+</body>
+</html>
