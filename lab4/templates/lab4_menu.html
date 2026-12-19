@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Поликлиника</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<main class="panel-narrow">
+    <h2>Поликлиника — главное меню</h2>
+    <p>Роль: {{ 'Заведующий' if user_group == 'head' else 'Регистратор' }}</p>
+    <nav class="menu" aria-label="Разделы поликлиники">
+        <a href="{{ url_for('query_bp.query_menu') }}">Работа с запросами</a>
+        <a href="{{ url_for('visit_bp.visit_list') }}">Регистрация явки пациента</a>
+        {% if user_group == 'head' %}
+            <a href="{{ url_for('report_bp.menu') }}">Работа с отчётами</a>
+        {% endif %}
+    </nav>
+    <a href="{{ url_for('exit_func') }}">Выход из системы</a>
+</main>
+</body>
+</html>

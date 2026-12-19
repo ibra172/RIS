@@ -1,0 +1,10 @@
+.git
+.idea
+.venv
+auth_service/data
+data
+lab3
+lab4/local
+**/__pycache__
+**/*.pyc
+**/.env

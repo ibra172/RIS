@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>{{ definition.title }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
+<body><main>
+<h2>{{ definition.title }}</h2>
+<form action="{{ url_for('report_bp.report', report_id=report_id) }}" method="get">
+  <label for="month">Месяц</label>
+  <input id="month" type="number" name="month" value="{{ month }}" min="1" max="12" required>
+  <label for="year">Год</label>
+  <input id="year" type="number" name="year" value="{{ year }}" min="1" max="9998" required>
+  <button type="submit">Просмотреть отчёт</button>
+  <button class="secondary" type="submit" formmethod="post" name="token" value="{{ session.report_form_token }}">Создать отчёт</button>
+</form>
+{% for message in get_flashed_messages() %}<p class="message" role="status">{{ message }}</p>{% endfor %}
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if rows %}
+<p>Период: {{ month }}/{{ year }}. Источник: {{ source }}.</p>
+<div class="table-scroll"><table>
+  <thead><tr>{% for heading in definition.columns %}<th scope="col">{{ heading }}</th>{% endfor %}</tr></thead>
+  <tbody>{% for row in rows %}<tr>{% for value in row %}<td>{{ '—' if value is none else value }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+</table></div>
+{% endif %}
+<p><a href="{{ url_for('report_bp.menu') }}">Меню отчётов</a></p>
+<p><a href="{{ url_for('main_menu') }}">Главное меню</a></p>
+</main></body></html>

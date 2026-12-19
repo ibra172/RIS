@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Количество врачей по отделениям</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<main>{% if error_message %}<p class="error" role="alert">{{ error_message }}</p>{% endif %}
+    <h2>Количество врачей по отделениям</h2>
+
+    <div class="table-scroll"><table>
+        <tr>
+            <th>Отделение</th>
+            <th>Количество врачей</th>
+        </tr>
+
+        {% for row in rows %}
+            <tr>
+                <td>{{ row[0] }}</td>
+                <td>{{ row[1] }}</td>
+            </tr>
+        {% endfor %}
+    </table></div>
+
+    <p>
+        <a href="{{ url_for('query_bp.query_menu') }}">
+            Работа с запросами
+        </a>
+    </p>
+
+    <p><a href="{{ url_for('main_menu') }}">Главное меню</a></p>
+</main>
+</body>
+</html>

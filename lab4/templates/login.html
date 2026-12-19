@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Вход в поликлинику</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<main class="panel-narrow">
+    <h2>Введите логин и пароль</h2>
+    {% if error_message %}
+        <p class="error" role="alert">{{ error_message }}</p>
+    {% endif %}
+    <form class="center-form" method="post">
+        <label for="log">Логин</label>
+        <input type="text" id="log" name="login" autocomplete="username" required>
+        <label for="pass">Пароль</label>
+        <input type="password" id="pass" name="pass" autocomplete="current-password" required>
+        <button type="submit">Войти</button>
+    </form>
+    <a href="{{ url_for('exit_func') }}">Выход из системы</a>
+</main>
+</body>
+</html>

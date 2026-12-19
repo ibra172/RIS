@@ -1,0 +1,43 @@
+name: ris-lab4
+
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: lab4/Dockerfile
+    ports:
+      - "127.0.0.1:5003:5003"
+    environment:
+      DATABASE_URL: postgresql://app:secret@db:5432/polyclinic
+      AUTH_URL: http://auth:5004/find-user
+      REDIS_HOST: redis
+    depends_on:
+      - db
+      - auth
+      - redis
+
+  db:
+    image: postgres:18-bookworm
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: polyclinic
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./local/polyclinic.sql:/docker-entrypoint-initdb.d/polyclinic.sql:ro
+
+  redis:
+    image: redis:7-alpine
+
+  auth:
+    build:
+      context: ..
+      dockerfile: lab4/Dockerfile
+    command: flask --app auth_service.route run --host=0.0.0.0 --port=5004
+    environment:
+      DATABASE_URL: postgresql://app:secret@db:5432/polyclinic
+    depends_on:
+      - db
+
+volumes:
+  pgdata:

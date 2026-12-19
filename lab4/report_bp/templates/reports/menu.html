@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Отчёты поликлиники</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<main class="panel-narrow">
+    <h2>Работа с отчётами</h2>
+    <nav class="menu" aria-label="Отчёты">
+        {% for report_id, definition in reports.items() %}
+            <a href="{{ url_for('report_bp.report', report_id=report_id) }}">{{ definition.title }}</a>
+        {% endfor %}
+    </nav>
+    <a href="{{ url_for('main_menu') }}">Главное меню</a>
+</main>
+</body>
+</html>

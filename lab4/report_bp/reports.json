@@ -1,0 +1,14 @@
+{
+  "doctor_load": {
+    "title": "Нагрузка врачей и явка за месяц",
+    "create_sql": "create_doctor_load.sql",
+    "view_sql": "view_doctor_load.sql",
+    "columns": [
+      "Отделение",
+      "Врач",
+      "Записано на приём",
+      "Явились",
+      "Доля явок, %"
+    ]
+  }
+}

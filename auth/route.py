@@ -2,11 +2,11 @@ from os import path
 
 from flask import (
     Blueprint, render_template, request,
-    session, redirect, url_for
+    session, redirect, url_for, current_app
 )
 
 from database.sql_provider import SQLProvider
-from auth.model_route import model_auth
+from auth.model_route import model_auth, model_auth_api
 
 
 blueprint_auth = Blueprint(
@@ -25,13 +25,18 @@ def auth_index():
     if request.method == 'GET':
         return render_template('login.html')
 
-    user = model_auth(request.form, provider)
-
-    if user is None:
-        return render_template(
-            'login.html',
-            error_message='Неверный логин или пароль либо поля не заполнены.'
-        )
+    auth_url = current_app.config.get('AUTH_URL')
+    if auth_url:
+        user, error, status = model_auth_api(request.form, auth_url)
+        if error:
+            return render_template('login.html', error_message=error), status
+    else:
+        user = model_auth(request.form, provider)
+        if user is None:
+            return render_template(
+                'login.html',
+                error_message='Неверный логин или пароль либо поля не заполнены.'
+            )
 
     session.clear()
     session['user_id'] = user[0]

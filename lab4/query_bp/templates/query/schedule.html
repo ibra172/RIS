@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Расписание приёмов</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<main>
+    <h2>Расписание приёмов</h2>
+
+    <form method="post">
+        <label for="selected_date">Дата:</label>
+        <input type="date"
+               id="selected_date"
+               name="selected_date"
+               value="{{ selected_date | default('') }}"
+               required>
+        <button type="submit">Показать</button>
+    </form>
+
+    {% if error_message %}
+        <p>{{ error_message }}</p>
+    {% endif %}
+
+    {% if rows is defined %}
+        {% if rows %}
+            <div class="table-scroll"><table>
+                <tr>
+                    <th>Дата и время</th>
+                    <th>Кабинет</th>
+                    <th>Врач</th>
+                    <th>Пациент</th>
+                </tr>
+
+                {% for row in rows %}
+                    <tr>
+                        <td>{{ row[0] }}</td>
+                        <td>{{ row[1] }}</td>
+                        <td>{{ row[2] }}</td>
+                        <td>{{ row[3] }}</td>
+                    </tr>
+                {% endfor %}
+            </table></div>
+        {% else %}
+            <p>На выбранную дату записей нет.</p>
+        {% endif %}
+    {% endif %}
+
+    <p>
+        <a href="{{ url_for('query_bp.query_menu') }}">
+            Работа с запросами
+        </a>
+    </p>
+
+    <p><a href="{{ url_for('main_menu') }}">Главное меню</a></p>
+</main>
+</body>
+</html>
